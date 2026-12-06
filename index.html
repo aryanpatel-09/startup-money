@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Startup Money 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0a0a;--card:#141414;--line:#262626;--fg:#fafafa;--mute:#8a8a8a;--accent:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  h1{font-size:clamp(40px,9vw,72px);line-height:1;font-weight:800;letter-spacing:-.04em;margin:14px 0 18px}
+  h1 span{color:var(--mute)}
+  .lede{font-size:18px;color:#cfcfcf;max-width:560px}
+  .stats{display:flex;gap:28px;margin:32px 0 8px;flex-wrap:wrap}
+  .stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .stat small{color:var(--mute);font-size:13px}
+  .filters{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 80%,transparent);padding:20px 0 16px;margin-top:28px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer}
+  .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  section{margin-top:40px}
+  section h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  section > p{color:var(--mute);margin:4px 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:12px}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .card h3{font-size:18px;font-weight:600}
+  .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)}
+  .value{font-size:20px;font-weight:800;margin:6px 0 8px;letter-spacing:-.01em}
+  .who{color:#bdbdbd;font-size:15px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+  .tag.open{border-color:#fafafa;color:#fafafa}
+  .card a.go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--fg);font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid #555;padding-bottom:1px}
+  .card a.go:hover{border-color:var(--fg)}
+  .closed .card{opacity:.6}
+  .hidden{display:none}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+  footer b{color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Updated Dec 2026 · by Aryan Patel</div>
+  <h1>Free startup money <span>you can actually claim.</span></h1>
+  <p class="lede">Cash grants, cloud credits, AI credits and free software for founders. Every card tells you who qualifies, so you don't waste time on programs you can't get.</p>
+  <div class="stats">
+    <div class="stat"><b id="count">0</b><small>programs</small></div>
+    <div class="stat"><b id="openCount">0</b><small>need no funding</small></div>
+    <div class="stat"><b>$0</b><small>to apply</small></div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="chip on" data-f="all">All</button>
+    <button class="chip" data-f="open">No funding needed</button>
+    <button class="chip" data-f="cash">Cash grants</button>
+    <button class="chip" data-f="cloud">Cloud &amp; dev</button>
+    <button class="chip" data-f="ai">AI</button>
+    <button class="chip" data-f="software">Software</button>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    Programs change often. Always check the official page before you apply.<br><br>
+    Made by <b>Aryan Patel</b> · Instagram <b>@aryanpatel.tech</b>
+  </footer>
+</div>
+
+<script>
+const sections = [
+  {id:"cash", title:"Cash grants", sub:"Real money, not credits.", items:[
+    {n:"Emergent Ventures", v:"Grant amount varies", w:"For individuals with bold, scalable ideas. No company or team needed. Open to applicants from India.", open:true, tags:["Rolling","Open worldwide"], url:"https://mercatus.org/emergent-ventures"},
+    {n:"Thiel Fellowship", v:"$250,000 over 2 years", w:"Age 22 or younger with no university degree. You apply alone. If selected, you have to leave college.", open:true, tags:["Rolling","Very competitive"], url:"https://thielfellowship.org"},
+    {n:"1517 Fund Medici grants", v:"At least $1,000", w:"For school students, college students and dropouts building something.", open:true, tags:["May be North America only","Apply by email"], url:"https://www.1517fund.com/medici"}
+  ]},
+  {id:"cloud", title:"Cloud & dev credits", sub:"Spend these on servers, databases and hosting instead of paying the bill.", items:[
+    {n:"AWS Activate", v:"$1,000 to $200,000", w:"Self-funded startups with a working company website get $1,000 (up to $5,000 later). The big tiers need a VC or accelerator Org ID.", open:true, tags:["Founded < 10 yrs"], url:"https://aws.amazon.com/startups/credits"},
+    {n:"Microsoft for Startups", v:"$5,000 in Azure credits", w:"$1,000 right away, plus $4,000 after business verification (needs a registered company). No investor needed. Investor-backed startups can get much more with a referral code.", open:true, tags:["New to Azure"], url:"https://startups.microsoft.com"},
+    {n:"Cloudflare for Startups", v:"$5,000 to $350,000", w:"The $5,000 tier is for bootstrapped teams with a live website and a matching domain email. Bigger tiers need funding through a partner.", open:true, tags:["Business email"], url:"https://cloudflare.com/startups"},
+    {n:"Neon (Databricks Startup Program)", v:"$1,000 to $200,000", w:"Self-funded with under $1M raised: up to $1,000. VC-backed or in a known accelerator: up to $200,000.", open:true, tags:["Postgres"], url:"https://neon.com/startups"},
+    {n:"GitHub for Startups", v:"$10,000 in credits", w:"For startups funded up to Series B through a GitHub partner, without GitHub Enterprise in the last 6 months.", open:false, tags:["Partner needed"], url:"https://github.com/enterprise/startups"},
+    {n:"Vercel for Startups", v:"Up to $30,000", w:"For teams hosting on Vercel. You need to show proof of an approved partner (VC or accelerator).", open:false, tags:["Partner needed"], url:"https://vercel.com/startups/credits"}
+  ]},
+  {id:"ai", title:"AI credits", sub:"For models, GPUs and voice.", items:[
+    {n:"NVIDIA Inception", v:"Free to join", w:"Partner cloud credits, training and VC intros. You need an incorporated company, at least one developer and a working website. Consulting firms can't join.", open:true, tags:["No deadline"], url:"https://www.nvidia.com/en-us/startups/"},
+    {n:"Modal for Startups", v:"$500 to $25,000", w:"GPU credits for early-stage startups new to Modal. Bootstrapped teams can get up to $5,000; startups backed by Modal's VC partners up to $25,000.", open:true, tags:["GPUs"], url:"https://modal.com/startups"},
+    {n:"OpenAI for Startups", v:"Case by case", w:"Credits and support mainly for startups backed by OpenAI's partner VCs. Ask your investor.", open:false, tags:["VC needed"], url:"https://openai.com/startups"}
+  ]},
+  {id:"software", title:"Software", sub:"Tools your team uses every day, free or close to it.", items:[
+    {n:"Notion for Startups", v:"1 to 6 months free", w:"New, non-paying teams under 100 people with a company website and work email. Without a partner it is 1 to 3 months, depending on your team and website. 6 months needs a partner code.", open:true, tags:["Work email"], url:"https://www.notion.com/startups"},
+    {n:"Retool for Startups", v:"1 year free (up to $60,000)", w:"Founded in the last 10 years, bootstrapped up to Series A, under $10M raised, new to a monthly Team or Business plan.", open:true, tags:["Internal tools"], url:"https://retool.com/startups"},
+    {n:"Stripe Atlas", v:"$2,500 in Stripe credits", w:"When you incorporate a US company with Atlas ($500 fee). Works for founders outside the US.", open:true, tags:["Costs $500"], url:"https://stripe.com/atlas"},
+    {n:"PostHog for Startups", v:"$50,000 in credits", w:"12 months of credits for companies under 2 years old that have raised less than $5M.", open:true, tags:["Analytics"], url:"https://posthog.com/startups"},
+    {n:"Mixpanel for Startups", v:"1 year free", w:"Founded less than 5 years ago, up to $8M raised, not on a paid plan.", open:true, tags:["Analytics"], url:"https://mixpanel.com/startups"},
+    {n:"Intercom Early Stage", v:"93% off + 1 year of Fin", w:"93% off in year one, then 50% and 25%. Up to $10M in funding, fewer than 15 employees, not an Intercom customer yet.", open:true, tags:["Support"], url:"https://www.intercom.com/early-stage"},
+    {n:"Zendesk for Startups", v:"Up to 2 years free", w:"Zendesk Suite for up to 50 agents. Tech startups under 10 years old, up to Series B. Funding rules differ by page, so check before applying.", open:false, tags:["Support"], url:"https://www.zendesk.com/startups"},
+    {n:"Linear for Startups", v:"Free Business plan", w:"Teams under 50 people, new to Linear, through an official partner.", open:false, tags:["Partner needed"], url:"https://linear.app/startups"},
+    {n:"Auth0 for Startups", v:"1 year free", w:"B2B Professional plan. Venture-backed, under $5M raised, under $1M revenue, incorporated in the last 2 years.", open:false, tags:["VC needed"], url:"https://auth0.com/startups"},
+    {n:"Clerk for Startups", v:"Discounted Pro", w:"Up to $5M in venture funding, within a year of launch.", open:false, tags:["Auth"], url:"https://clerk.com/startups"},
+    {n:"Deel for Startups", v:"First 5 seats free for life", w:"Venture-backed startups that have raised at least $500K.", open:false, tags:["VC needed"], url:"https://www.deel.com/startups"}
+  ]},
+  {id:"closed", title:"Closed right now", sub:"Worth watching for the next round.", closed:true, items:[
+    {n:"Claude for Startups", v:"Up to $45,000", w:"The current cohort is full. Join the waitlist to hear when it reopens.", open:false, tags:["Waitlist"]},
+    {n:"DigitalOcean Hatch", v:"Partner only", w:"Needs an accelerator, incubator or VC partner referral.", open:false, tags:["Partner needed"]},
+    {n:"Vapi & Apollo.io", v:"Paused", w:"Both programs are on hold for new applicants.", open:false, tags:["Paused"]}
+  ]}
+];
+
+const list = document.getElementById('list');
+let i = 0, total = 0, openN = 0;
+sections.forEach(s => {
+  const sec = document.createElement('section');
+  sec.dataset.cat = s.id;
+  if (s.closed) sec.className = 'closed';
+  sec.innerHTML = `<h2>${s.title}</h2><p>${s.sub}</p>`;
+  s.items.forEach(it => {
+    i++; if (!s.closed) { total++; if (it.open) openN++; }
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.dataset.open = it.open ? '1' : '0';
+    const tags = (it.open ? '<span class="tag open">No funding needed</span>' : '') + it.tags.map(t => `<span class="tag">${t}</span>`).join('');
+    c.innerHTML = `<div class="top"><h3>${it.n}</h3><span class="num">${String(i).padStart(2,'0')}</span></div>
+      <div class="value">${it.v}</div><div class="who">${it.w}</div>
+      <div class="tags">${tags}</div>
+      ${it.url ? `<a class="go" href="${it.url}" target="_blank" rel="noopener">Apply →</a>` : ''}`;
+    sec.appendChild(c);
+  });
+  list.appendChild(sec);
+});
+document.getElementById('count').textContent = total;
+document.getElementById('openCount').textContent = openN;
+
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('section').forEach(sec => {
+    let any = false;
+    sec.querySelectorAll('.card').forEach(c => {
+      const show = f === 'all' || (f === 'open' ? c.dataset.open === '1' : sec.dataset.cat === f);
+      c.classList.toggle('hidden', !show); if (show) any = true;
+    });
+    sec.classList.toggle('hidden', !any);
+  });
+});
+</script>
+</body>
+</html>
